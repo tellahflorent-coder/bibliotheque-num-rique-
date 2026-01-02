@@ -1,0 +1,840 @@
+/* Style.css */
+
+/* 1. Général et Conteneur */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9; /* Fond léger */
+    color: #333;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #0056b3; /* Bleu Bibliothèque */
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 2. Style du Tableau des Livres */
+table {
+    width: 100%;
+    border-collapse: collapse; /* Supprime les doubles bordures */
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+thead th {
+    background-color: #e9ecef; /* Fond d'en-tête */
+    color: #333;
+    font-weight: bold;
+    border-top: 1px solid #ddd;
+}
+
+tbody tr:hover {
+    background-color: #f1f1f1; /* Effet au survol */
+}
+
+/* 3. Style du Bouton/Lien "Emprunter" */
+td a {
+    background-color: #28a745; /* Vert pour l'action */
+    color: white;
+    padding: 6px 10px;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+td a:hover {
+    background-color: #1e7e34;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #333;
+    color: white;
+    margin-top: 30px;
+}
+
+
+/*formulaire d'ajout de livre */
+/* Style pour le formulaire d'ajout */
+.formulaire-ajout form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Espacement entre les champs */
+    max-width: 500px;
+    margin: 20px auto; /* Centrer le formulaire */
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.formulaire-ajout input[type="text"],
+.formulaire-ajout input[type="number"],
+.formulaire-ajout textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.formulaire-ajout textarea {
+    resize: vertical; /* Permet seulement le redimensionnement vertical */
+    min-height: 100px;
+}
+
+.formulaire-ajout button[type="submit"] {
+    background-color: #0056b3;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+}
+
+.formulaire-ajout button[type="submit"]:hover {
+    background-color: #c10a0a;
+}
+
+/* Style pour les messages de retour */
+.success-message {
+    color: #1e7e34;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    text-align: center;
+}
+
+/* Style pour le bouton d'action sur la page d'accueil */
+.action-button {
+    margin-bottom: 20px;
+    text-align: right;
+}
+
+.btn-ajouter {
+    background-color: #28a745; 
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    display: inline-block;
+}
+.btn-ajouter:hover {
+    background-color: #1e7e34;
+}
+
+/* Ajout de fond*/
+
+/* --- Styles Spécifiques à la Page d'Ajout (ajouter.php) --- */
+
+/* A. Application de l'image de fond au body */
+.page-ajout {
+    /* REMPLACER 'bibliotheque_bg.jpg' par le nom de votre fichier image */
+    background-image: url('bibliotheque_bg.jpg'); 
+    background-size: cover;          /* L'image couvrira tout l'écran */
+    background-position: center;     /* L'image sera centrée */
+    background-attachment: fixed;    /* L'image ne défilera pas avec le contenu */
+    background-repeat: no-repeat;
+    background-color: #333;          /* Couleur de secours si l'image ne charge pas */
+}
+
+/* B. Retirer le fond blanc du conteneur <main> pour laisser passer l'image */
+.page-ajout main {
+    background-color: transparent; 
+    box-shadow: none; /* Retirer l'ombre */
+    padding-top: 0; /* Ajuster si nécessaire */
+}
+
+/* C. Rendre le formulaire légèrement transparent pour un meilleur contraste */
+.page-ajout .formulaire-ajout form {
+    /* Fond blanc avec 90% d'opacité (vous pouvez ajuster 0.9) */
+    background: rgba(255, 255, 255, 0.9); 
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+.formulaire-ajout {
+    color: hsl(0, 0%, 100%);
+    background-color: #a7989828;
+    border-radius: 20px;
+}
+.retour{
+    color: #c10a0a;
+    font-size: 20px;
+}
+
+/* --- Styles pour la Page d'Accueil (index.php) --- */
+
+/* Styles pour la section d'accueil (Bienvenue) */
+.bienvenue {
+    padding: 20px;
+    background-color: #e9f7ef;
+    border-left: 5px solid #28a745; /* Barre verte d'accentuation */
+    margin-bottom: 30px;
+    border-radius: 4px;
+}
+.bienvenue h2 {
+    color: #0056b3;
+}
+
+/* Styles pour le formulaire de recherche */
+.recherche-formulaire form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.recherche-formulaire input[type="text"] {
+    flex-grow: 1; /* Prend l'espace restant */
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+
+.recherche-formulaire button {
+    padding: 12px 20px;
+    background-color: #007bff; /* Bleu standard */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+}
+.recherche-formulaire button:hover {
+    background-color: #0056b3;
+}
+
+/* Style pour le lien "Retour" */
+.retour-lien {
+    margin-bottom: 20px;
+}
+
+/* --- Styles pour la Page de Résultats (results.php) --- */
+
+/* Conteneur de la grille de résultats */
+.liste-resultats {
+    display: grid;
+    /* Crée des colonnes automatiques, chacune faisant au moins 280px */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+    gap: 25px; /* Espacement entre les cartes */
+    margin-top: 20px;
+}
+
+/* Style d'une carte de livre */
+.carte-livre {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    background: white;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s;
+}
+
+.carte-livre:hover {
+    transform: translateY(-5px); /* Petit effet au survol */
+}
+
+/* Image de couverture */
+.carte-livre img {
+    width: 100%;
+    height: 350px; /* Hauteur fixe pour l'uniformité */
+    object-fit: cover; /* Assure que l'image couvre l'espace sans déformation */
+}
+
+/* Contenu textuel de la carte */
+.details-mini {
+    padding: 15px;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.details-mini h3 {
+    color: #333;
+    font-size: 1.3em;
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.details-mini p {
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.details-mini .exemplaires {
+    font-weight: bold;
+    color: #28a745;
+}
+
+/* Bouton pour voir les détails */
+.btn-details {
+    display: inline-block;
+    background-color: #007bff;
+    color: white;
+    padding: 8px 15px;
+    text-decoration: none;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+.btn-details:hover {
+    background-color: #0056b3;
+}
+
+
+/* --- Styles pour la Page de Détails (details.php) --- */
+
+.details-container {
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.detail-livre {
+    display: flex;
+    gap: 40px;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.image-box {
+    flex: 0 0 350px; /* Largeur fixe pour l'image */
+}
+
+.image-box img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.info-box {
+    flex-grow: 1;
+}
+
+.info-box h2 {
+    color: #0056b3;
+    margin-top: 0;
+    font-size: 2.2em;
+}
+
+.info-box h3 {
+    border-bottom: 2px solid #eee;
+    padding-bottom: 5px;
+    margin-top: 25px;
+    color: #333;
+}
+
+.description-texte {
+    line-height: 1.8;
+    color: #444;
+}
+
+/* Boutons d'action (Liste de Lecture et Modifier) */
+.actions {
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 15px;
+}
+
+.btn-action {
+    background-color: #ffc107; /* Jaune pour l'ajout à la liste (Action principale) */
+    color: #333;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+.btn-action:hover {
+    background-color: #e0a800;
+}
+
+.btn-modifier {
+    background-color: #17a2b8; /* Bleu clair pour modifier */
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+.btn-modifier:hover {
+    background-color: #138496;
+}
+
+
+/* --- Styles pour la Liste de Lecture (liste_lecture.php) --- */
+
+.liste-lecture-container .info-message {
+    padding: 15px;
+    background-color: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* Style spécifique au bouton de suppression dans la liste */
+.btn-supprimer {
+    display: inline-block;
+    background-color: #dc3545; /* Rouge pour supprimer */
+    color: white;
+    padding: 8px 15px;
+    text-decoration: none;
+    border-radius: 4px;
+    margin-top: 10px;
+    margin-right: 10px;
+}
+.btn-supprimer:hover {
+    background-color: #c82333;
+}
+
+
+/* --- Styles pour la Page de Modification (modifier.php) --- */
+.formulaire-modification {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.formulaire-modification input[type="text"],
+.formulaire-modification input[type="number"],
+.formulaire-modification textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.formulaire-modification textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.current-image {
+    margin-bottom: 15px;
+    text-align: center;
+    border: 1px dashed #ccc;
+    padding: 10px;
+    border-radius: 4px;
+}
+.current-image img {
+    max-width: 150px;
+    height: auto;
+    display: block;
+    margin: 10px auto;
+    border-radius: 4px;
+}
+
+/* Groupement des boutons de modification/suppression */
+.action-buttons-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn-update {
+    flex-grow: 1;
+    background-color: #28a745; /* Vert pour la sauvegarde */
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1em;
+}
+.btn-update:hover {
+    background-color: #1e7e34;
+}
+
+.btn-delete {
+    background-color: #dc3545; /* Rouge pour la suppression */
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1em;
+    width: 150px; /* Taille fixe pour le bouton Supprimer */
+}
+.btn-delete:hover {
+    background-color: #c82333;
+}
+
+/* --- Styles pour les suggestions AJAX (index.php) --- */
+.recherche-formulaire {
+    position: relative; /* Point de référence pour positionner la boîte de suggestions */
+    max-width: 600px; /* Adaptez cette largeur à votre mise en page si nécessaire */
+    margin: 0 auto 30px;
+}
+
+#suggestions-box {
+    position: absolute;
+    top: 100%; /* Place la boîte juste sous le champ de saisie */
+    left: 0;
+    right: 0;
+    z-index: 10;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-top: none;
+    max-height: 200px;
+    overflow-y: auto;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: none; /* Caché par défaut */
+}
+
+#suggestions-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#suggestions-box li {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+#suggestions-box li:hover,
+#suggestions-box li:focus {
+    background-color: #f0f0f0;
+    outline: none;
+}
+
+
+
+/* --- NOUVEAUX Styles pour les boutons d'action sur la page d'accueil (index.php) --- */
+
+.action-buttons-home {
+    display: flex; /* Alignement horizontal */
+    justify-content: center; /* Centrer les boutons */
+    gap: 30px; /* Espace entre les boutons */
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+/* Style de base pour les deux boutons */
+.btn-catalogue-complet,
+.btn-ajouter {
+    display: inline-block;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+}
+
+/* Style spécifique pour le catalogue complet */
+.btn-catalogue-complet {
+    background-color: #6c757d; /* Gris pour l'affichage */
+    color: white;
+}
+
+.btn-catalogue-complet:hover {
+    background-color: #5a6268;
+}
+
+/* Style spécifique pour l'ajout (conservé) */
+.btn-ajouter {
+    background-color: #28a745; /* Vert pour l'ajout */
+    color: white;
+}
+.btn-ajouter:hover {
+    background-color: #1e7e34;
+}/* Assurez-vous que la grille espace bien les cartes */
+.liste-resultats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px; /* Espace entre les colonnes et lignes */
+    padding: 20px;
+}
+
+.carte-livre {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden; /* Pour que l'image ne dépasse pas des bords arrondis */
+    display: flex;
+    flex-direction: column;
+}
+
+.carte-livre img {
+    width: 100%;
+    height: 300px; /* Hauteur fixe pour que toutes les images soient alignées */
+    object-fit: cover; /* Recadre l'image pour remplir le rectangle sans se déformer */
+}
+
+.liste-resultats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.carte-livre {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.image-container {
+    width: 100%;
+    height: 250px; /* Force une hauteur égale pour toutes les images */
+    overflow: hidden;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Recadre proprement sans déformer */
+}
+
+/* --- AMÉLIORATION DES BOUTONS DE NAVIGATION --- */
+
+/* Conteneur de navigation */
+.main-nav {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    color: white;
+}
+
+/* Style commun pour les boutons de navigation */
+.main-nav a, .retour-lien a {
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 50px; /* Forme pilule moderne */
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: whitesmoke;
+}
+
+/* Bouton Accueil */
+.main-nav a[href="index.php"] {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+}
+
+.main-nav a[href="index.php"]:hover {
+    background-color: #ffffff;
+    color: #007bff; /* Bleu Baliku */
+}
+
+/* Bouton Ma Liste de Lecture (Couleur Or/Jaune pour l'étoile) */
+.btn-liste {
+    background-color: #ffc107;
+    color: #212529;
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+}
+
+.btn-liste:hover {
+    background-color: #e0a800;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 193, 7, 0.4);
+}
+
+/* Bouton Retour à la Recherche */
+.retour-lien a {
+    background-color: #f8f9fa;
+    color: #495057;
+    border: 1px solid #dee2e6;
+    font-size: 0.9em;
+    margin-bottom: 20px;
+}
+
+.retour-lien a:hover {
+    background-color: #e2e6ea;
+    color: #212529;
+    padding-left: 15px; /* Petit effet de mouvement vers la gauche */
+}
+/* --- FOOTER MODERNE --- */
+footer {
+    background-color: #2c3e50; /* Gris anthracite pro */
+    color: #ffffff;
+    padding: 40px 0 20px 0;
+    margin-top: 50px;
+    text-align: center;
+    border-top: 4px solid #0056b3; /* Rappel du bleu Baliku */
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-logo {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.footer-info {
+    font-size: 0.9em;
+    color: #bdc3c7;
+    margin-bottom: 20px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #3e4f5f;
+    padding-top: 20px;
+    font-size: 0.8em;
+    color: #95a5a6;
+}
+
+.footer-bottom strong {
+    color: #fff;
+}
+
+/* Ajoutez ceci dans votre style.css pour le formulaire admin */
+.form-admin-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.input-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label { margin-bottom: 8px; font-weight: bold; color: #555; }
+
+.image-container {
+    width: 100%;
+    height: 250px; /* Hauteur fixe pour l'harmonie */
+    overflow: hidden;
+    background-color: #f0f0f0; /* Fond gris si l'image est absente */
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Empêche l'image d'être déformée */
+    display: block; /* Évite les espaces vides sous l'image */
+}
+.form-admin-container {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    max-width: 700px;
+    margin: 20px auto;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.input-group input, 
+.input-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.form-admin-container {
+    max-width: 650px;
+    margin: 40px auto; /* Centre le formulaire avec de l'espace en haut/bas */
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+/* --- SECTION HERO ACCUEIL --- */
+.hero-section {
+    position: relative;
+    height: 450px;
+    width: 100%;
+    background: url('client/images/library-bg.jpg') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    margin-bottom: 40px;
+}
+
+/* Superposition sombre pour faire ressortir le texte */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.315); /* Noir à 60% d'opacité */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+}
+
+.hero-content h2 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
